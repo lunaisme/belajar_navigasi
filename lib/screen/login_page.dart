@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:olah_data/screen/home_page.dart';
 
 class LoginPage extends StatefulWidget {
-   LoginPage({super.key});
+  const LoginPage({super.key});
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
@@ -12,11 +13,13 @@ class _LoginPageState extends State<LoginPage> {
   bool isLoginSuccess = false;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Login Page")),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [_usernameField(), _passwordField(), _loginButton(context)],
+    return SafeArea(
+      child: Scaffold(
+        appBar: AppBar(title: Text("Login Page")),
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [FlutterLogo(size: 150,),_usernameField(), _passwordField(), _loginButton(context)],
+        ),
       ),
     );
   }
@@ -25,7 +28,7 @@ class _LoginPageState extends State<LoginPage> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       child: TextFormField(
-        enabled: true,
+        // enabled: true,
         controller: usernameC,
         style: TextStyle(
           color: Colors.white,
@@ -40,7 +43,7 @@ class _LoginPageState extends State<LoginPage> {
           fillColor: Colors.cyan,
           filled: true,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.all(Radius.circular(8)),
+            borderRadius: BorderRadius.all(Radius.circular(20)),
           ),
         ),
       ),
@@ -67,7 +70,7 @@ class _LoginPageState extends State<LoginPage> {
           fillColor: Colors.cyan,
           filled: true,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.all(Radius.circular(8)),
+            borderRadius: BorderRadius.all(Radius.circular(20)),
           ),
         ),
       ),
@@ -103,14 +106,19 @@ class _LoginPageState extends State<LoginPage> {
     String text = "", username, password;
       username = usernameC.text.trim();
       password = passwordC.text.trim();
-      print("Username : $username");
-      print("Password : $password");
-      if(username == "Habib" && password == "habib123"){
+      // print("Username : $username");
+      // print("Password : $password");
+      if(username == "mobile" && password == "mobile123"){
         //login berhasil
         setState(() {
           text = "Login Berhasil!";
           isLoginSuccess = true;
         });
+        Navigator.pushReplacement(
+          context,
+         MaterialPageRoute(builder: (context){
+          return HomePage(username: username,);
+        }));
       }else{
         // login gagal
         setState(() {
